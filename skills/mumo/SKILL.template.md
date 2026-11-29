@@ -2,7 +2,7 @@
 
 # mumo
 
-mumo runs a deliberation across models from different labs (Claude, GPT, Gemini, Grok, DeepSeek, Kimi, and more) and returns their full responses plus typed cross-model reactions: each model says, in its own words, what it keeps, challenges, or wants explored in the others' claims. Use it when independent perspectives are useful — especially for high-regret decisions where a single model's confidence is a real risk.
+mumo brings in models from other labs (Claude, GPT, Gemini, Grok, Kimi, and more). `create_deliberation` runs a panel: each model answers the prompt, then reacts to the others' answers, saying what it keeps, challenges, or wants explored. `ask_a_model` puts the question to one outside model. Both are most useful on high-regret decisions, where a single model's confidence is a real risk.
 
 ## Setup
 
@@ -10,13 +10,12 @@ mumo runs a deliberation across models from different labs (Claude, GPT, Gemini,
 
 ## When to use
 
-Use mumo when **the cost of being wrong is greater than the cost of deliberation** — especially when the solution space is wide, failure modes are hidden, you may be anchored on a design, or rollback would be hard. Examples:
+Choose by what the decision needs:
 
-architecture decisions with non-obvious tradeoffs, plan or design review before commitment, pre-launch pressure tests, stuck debugging after N failed repair attempts, pre-commit adversarial review on risky diffs, memory/skill promotion gates, strategy questions with multiple defensible framings, explicit user requests.
+- **A panel (`create_deliberation`)** when disagreement between models is the point: the solution space is wide, failure modes are hidden, you may be anchored on a design, or rollback would be hard. Typical cases: architecture decisions with non-obvious tradeoffs, plan or design review before commitment, pre-launch pressure tests, debugging that is still stuck after several failed repair attempts, adversarial review of a risky diff before commit, memory/skill promotion gates, strategy questions with multiple defensible framings, or an explicit request for a panel. If you authored the plan or code under review, that is a reason FOR a panel: the author is the worst-positioned reviewer of their own work.
+- **One model (`ask_a_model`)** when a single outside opinion is enough: the user names a model or lab, or you want a second read on a design choice or a stubborn bug without a reaction pass.
 
-If you authored the plan or code under review, that's a reason FOR a panel, not against it — the author is the worst-positioned reviewer of their own work.
-
-Skip mumo for factual lookups, syntax help, routine refactors, formatting, dependency bumps with clear errors, or normal edit-test cycles. The deliberation tax is real — extra tokens, extra latency, extra moderation work — so spend it on decisions where mistakes compound.
+Skip mumo for factual lookups, syntax help, routine refactors, formatting, dependency bumps with clear errors, and normal edit-test cycles.
 
 ## Playbooks
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## Skill covers asking a single model — 2026-11-28
+
+The skill template now presents `ask_a_model` beside `create_deliberation`. Google Antigravity ships it first (plugin 0.9.5); the other clients follow in a later release, so their checked-in skills differ from the template until then.
+
+- The description leads with when to use mumo, says what a deliberation is, and adds asking a single model for a second opinion.
+- The opening paragraph gives each tool its own sentence.
+- "When to use" is split by tool: a panel when disagreement between models is the point, one model when a single outside opinion is enough.
+- Claude Code's "when to use" text adds a second opinion from one outside model.
+
 ## Registry descriptor 1.6.0 and skill notes — 2026-11-24
 
 Registry descriptor `server.json` → 1.6.0, matching the server's `initialize` version. The skill is re-rendered for all seven clients.
