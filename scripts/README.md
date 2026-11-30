@@ -1,6 +1,6 @@
 # mumo SKILL.md build system
 
-The `mumo-mcp` repo is the canonical source for the mumo SKILL.md content used across all seven client packages (Claude Code, Codex, Google Antigravity, Cursor, VS Code, Hermes Agent, OpenClaw). This script renders the tokenized baseline into each client's `SKILL.md` by combining the shared kernel with per-client config and partials.
+The `mumo-mcp` repo is the canonical source for the mumo SKILL.md content used across all seven client packages (Claude Code, Codex, Google Antigravity, Grok Build, VS Code, Hermes Agent, OpenClaw). This script renders the tokenized baseline into each client's `SKILL.md` by combining the shared kernel with per-client config and partials.
 
 ## Layout
 

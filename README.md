@@ -17,7 +17,7 @@ https://mumo.chat/api/mcp
 | Host | Install page |
 |---|---|
 | Claude Code | https://mumo.chat/install/claude-code |
-| Cursor | https://mumo.chat/install/cursor |
+| Grok Build (formerly Cursor) | https://mumo.chat/install/grok-build |
 | Codex | https://mumo.chat/install/codex |
 | VS Code (Copilot) | https://mumo.chat/install/vs-code |
 | Grok Bot | https://mumo.chat/install/grok-bot |
@@ -75,7 +75,7 @@ Beyond the server, mumo ships a skill for each host that teaches the agent when 
 | Client repo | Renders to |
 |---|---|
 | `mumo-chat/mumo-claude` | Claude Code plugin |
-| `mumo-chat/mumo-cursor` | Cursor plugin |
+| `mumo-chat/mumo-grok-build` | Grok Build plugin (formerly Cursor) |
 | `mumo-chat/mumo-codex` | Codex plugin |
 | `mumo-chat/mumo-vscode` | VS Code extension |
 | `mumo-chat/mumo-hermes` | Hermes Agent skill |

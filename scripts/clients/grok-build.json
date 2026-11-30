@@ -1,11 +1,11 @@
 {
-  "client": "cursor",
-  "display_name": "Cursor",
-  "target": "../mumo-cursor/skills/mumo/SKILL.md",
+  "client": "grok-build",
+  "display_name": "Grok Build",
+  "target": "../mumo-grok-build/skills/mumo/SKILL.md",
   "tokens": {
-    "APPLICATION_NAME": "\"Cursor\"",
+    "APPLICATION_NAME": "\"Grok Build\"",
     "MODERATOR_EXAMPLE": "\"Claude Opus 4.6\", \"GPT-5.5\", or \"Gemini 3.1 Pro\"",
-    "INSTALL_URL": "https://mumo.chat/install/cursor",
+    "INSTALL_URL": "https://mumo.chat/install/grok-build",
     "TOOL_NAMING_NOTE": "",
     "DESCRIPTION_TAIL": "Requires the mumo MCP server to be connected."
   },
