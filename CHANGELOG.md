@@ -1,5 +1,12 @@
 # Changelog
 
+## A round's web link opens on the Takeaway card — 2026-11-30
+
+A round's `Web URL` now opens a panel round on its Takeaway card in the mumo web app. It used to open on the reactions. A one-model round still opens on the round itself.
+
+- `SKILL.template.md`: "After each round" no longer says the link opens on the round's reactions. It says only that the link opens the round.
+- No client's checked-in skill is re-rendered yet; each picks the line up at its next release.
+
 ## Skill covers asking a single model — 2026-11-28
 
 The skill template now presents `ask_a_model` beside `create_deliberation`. Google Antigravity ships it first (plugin 0.9.5); the other clients follow in a later release, so their checked-in skills differ from the template until then.

@@ -191,7 +191,7 @@ Full mechanics and artifact field reference: `references/takeaway.md`.
 
 After each usable round you have one job before deciding whether to continue: synthesize what the panel said for the user. Work from the models' reactions and participant prose. State the consensus or split clearly, offer your own assessment marked as yours, organize by importance rather than forcing a recommendation. If the user asked for a Takeaway, the round text also carries a Takeaway section: show it to them, and still give your own read.
 
-Don't dump the transcript. Mumo produces structure; your job is to translate it into "here's what the panel thinks and what to do next." Surface the round's `Web URL` so the user can open the round in mumo directly, on its reactions when the round has them — an owner-only link to their session.
+Don't dump the transcript. Mumo produces structure; your job is to translate it into "here's what the panel thinks and what to do next." Surface the round's `Web URL` so the user can open the round in mumo directly — an owner-only link to their session.
 
 Then align with the user on whether to append a round.
 
