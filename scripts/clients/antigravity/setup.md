@@ -9,4 +9,3 @@ If a tool answers `Error: region_unavailable`, mumo is not available where the u
 
 **Antigravity runtime notes:**
 - Large round results (roughly 8–10 KB and above) may be saved to a file with a truncated preview. Read the saved file path before synthesizing so you do not miss model prose or reactions.
-- For delegated waits, invoke the built-in `self` subagent (`TypeName: "self"`, `Model: "inherit"`) — built-in `research` has no MCP or network access, so only `self` inherits the `mumo_mumo` tools.

@@ -1,5 +1,15 @@
 # Changelog
 
+## The agent reads each round itself — 2026-12-02
+
+The skill no longer tells the agent to hand the wait for a round to a subagent. The skill is re-rendered for all seven clients.
+
+- `SKILL.template.md`: the section "Hand the wait to a subagent" is removed. Step 3 of the basic loop says to call `wait_for_round` yourself, in your main conversation, not through a subagent. The reading guidance is unchanged: the grouped reactions first, then the answers where they matter.
+- `scripts/clients/claude-code/setup.md`: the note about a subagent loading the mumo tool is removed.
+- `scripts/clients/antigravity/setup.md`: the note about the built-in `self` subagent is removed.
+- `scripts/clients/hermes/frontmatter.yml`: version 0.11.0.
+- Every client now carries the two template changes it was holding: the single-model copy (2026-11-28) and the web link line (2026-11-30).
+
 ## A round's web link opens on the Takeaway card — 2026-11-30
 
 A round's `Web URL` now opens a panel round on its Takeaway card in the mumo web app. It used to open on the reactions. A one-model round still opens on the round itself.
