@@ -36,7 +36,7 @@ These are defaults. If the user prefers more autonomy (e.g., "don't ask before a
 
 ## Basic loop
 
-1. Call `create_deliberation` with the user's problem. Set `application` to `{{APPLICATION_NAME}}`. Set `moderator_name` to your own model identity (e.g., {{MODERATOR_EXAMPLE}}) for audit clarity — not the user's name; their identity is already on the session. Leave `takeaway` off unless the user asks for one — see [Takeaway](#takeaway-opt-in).
+1. Call `create_deliberation` with the user's problem. Set `application` to `{{APPLICATION_NAME}}`{{APPLICATION_NOTE}}. Set `moderator_name` to your own model identity (e.g., {{MODERATOR_EXAMPLE}}) for audit clarity — not the user's name; their identity is already on the session. Leave `takeaway` off unless the user asks for one — see [Takeaway](#takeaway-opt-in).
 2. **Verify the response contains a `session_id`, and keep that exact returned ID for every downstream call.** UUID shape is a sanity check; identity continuity is the real check. If it is missing, malformed, or inconsistent with `list_sessions`, recover via [Verifying the call actually fired](#verifying-the-call-actually-fired) before proceeding.
 3. Call `wait_for_round` with the `session_id` and `round_id` from the acknowledgement. (`session_id` alone resolves to the latest round, which is what you want when recovering a session.) **Long waits are normal** — frontier-model panels typically take 15–120s, and 60+ seconds isn't a failure signal. Tell the user upfront ("running a panel — expect ~30–60s") so the wait doesn't feel broken. Make this call yourself, in your main conversation, not through a subagent.
 4. Branch on the `Action:` line, the second line of the result, rather than on the prose below it. Its five values tell you exactly what to do:
@@ -59,7 +59,7 @@ These are defaults. If the user prefers more autonomy (e.g., "don't ask before a
 
 `ask_a_model` puts a question to ONE model you name (`model` is required: a model ID from `list_models`, or a family name such as `"gemini"`). Use it when a single outside opinion is enough: a quick second read from another lab's model, or a question for one specific model. It returns the same ack as `create_deliberation`. Read the answer with `wait_for_round`, and continue the conversation with `append_round`.
 
-It is not a deliberation. With no other models there are no cross-model reactions and no Takeaway, so skip the reaction-reading steps and read the answer directly. Reach for `create_deliberation` whenever disagreement between models is the point.
+It is not a deliberation. With no other models there are no cross-model reactions and no Takeaway, so skip the reaction-reading steps and read the answer directly. Reach for `create_deliberation` whenever the decision would benefit from multiple perspectives.
 
 A session's models are fixed when it is created. To put an `ask_a_model` exchange in front of a panel, call `create_deliberation` and pass the exchange in `reference`. For a second opinion from a different model, call `ask_a_model` again with that model.
 

@@ -33,12 +33,15 @@ Current substitution surface:
 |---|---|---|
 | `{{FRONTMATTER}}` | partial → `frontmatter.yml` | Full YAML block including `---` delimiters |
 | `{{SETUP_SECTION}}` | partial → `setup.md` | Body of `## Setup` (no heading) |
-| `{{APPLICATION_NAME}}` | string | Value for `application:` arg, e.g. `"Codex"` |
+| `{{APPLICATION_NAME}}` | string | Value for `application:` arg, e.g. `"Codex"`. The template wraps it in backticks, so the value is the quoted name only |
+| `{{APPLICATION_NOTE}}` | string | Optional text straight after the application name, before the full stop (currently Claude Code only: the second name for a plugin that runs in two apps) |
 | `{{MODERATOR_EXAMPLE}}` | string | Example moderator identity for this client |
 | `{{INSTALL_URL}}` | string | Per-client install page on mumo.chat |
 | `{{TOOL_NAMING_NOTE}}` | string | Optional registry-name note after the Tools table |
 | `{{OFFER_NOTE}}` | string | Optional paragraph at the end of "When to use": offer a round, never start one unasked (currently Claude Code only; Antigravity carries this in `rules/AGENTS.md`) |
 | `{{FRAMING_PROMPTS_SECTION}}` | partial → `framing-prompts.md` | Optional productivity-tier section (currently OpenClaw only) |
+
+Claude Code's `frontmatter.yml` writes its own `description` and does not use `{{DESCRIPTION_PREFIX}}` or `{{DESCRIPTION_TAIL}}`: the plugin has no always-loaded rules file, so its description carries the run-or-offer rule and must stay under 1,024 characters (and under 1,536 together with `when_to_use`). An edit to `_shared.json` does not reach it.
 
 ## Commands
 

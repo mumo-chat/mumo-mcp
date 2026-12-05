@@ -3,12 +3,12 @@
   "display_name": "Claude Code",
   "target": "../mumo-claude/skills/mumo/SKILL.md",
   "tokens": {
-    "APPLICATION_NAME": "\"Claude\"` in the Claude app, or `\"Claude Code\"",
-    "MODERATOR_EXAMPLE": "\"Claude Opus 4.6\" or \"GPT-5.5\"",
+    "APPLICATION_NAME": "\"Claude\"",
+    "APPLICATION_NOTE": " (`\"Claude Code\"` when you are running in Claude Code)",
+    "MODERATOR_EXAMPLE": "the Claude model you are currently running as",
     "INSTALL_URL": "https://mumo.chat/install/claude-code",
     "TOOL_NAMING_NOTE": "",
-    "OFFER_NOTE": "\n\nIf the user has not asked for mumo, offer it in one short line and let them decide. Never start a round the user has not approved. Offer once per decision; if the user says no, drop it.",
-    "DESCRIPTION_TAIL": "Also fits when the user is going in circles, wants fresh eyes, or asks what to cut. Offer a panel, in one short line, before building from a plan, when the same disagreement keeps coming back, when a design keeps growing, or before a change that is hard to undo. Start a round only when the user agrees or asks."
+    "OFFER_NOTE": "\n\nIf the user has not asked for mumo, offer it in one short line and let them decide. Never start a round the user has not approved. Offer once per decision; if the user says no, drop it."
   },
   "partials": {
     "FRONTMATTER": "frontmatter.yml",

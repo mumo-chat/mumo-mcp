@@ -1,8 +1,9 @@
 ---
 name: mumo
-description: {{DESCRIPTION_PREFIX}} {{DESCRIPTION_TAIL}}
+description: Puts a question to AI models from other labs (GPT, Gemini, Grok, Kimi, and more) through mumo's MCP server, as a panel whose models answer and then react to each other's answers, or as one model for a second opinion. Run it when the user asks for mumo, a panel, a second opinion, or another lab's model. Otherwise offer it in one short line and start a round only when the user agrees. Offer once per decision; if the user says no, drop it. Offer before building from a plan that is settled but not yet built, when the same disagreement keeps coming back, when a design has kept growing over several turns, or before a change that is hard to undo (auth, security, payments, a data migration, anything public). Also fits a product or strategy decision with real tradeoffs, and when the user is going in circles, wants fresh eyes, or asks what they are missing or what to cut. Do not offer for factual lookups, syntax, routine edits, or anything a test would settle.
 argument-hint: "[question or topic for the panel]"
 when_to_use: |
-  Use when: reviewing a plan, spec, architecture, API, or schema before implementation; technical or product decisions with real tradeoffs; red-team pressure testing; exploring unknowns or stress-testing assumptions; a second opinion from one outside model; the user asks what they are missing; or explicit user requests ("ask mumo", "run a mumo panel", "ask GPT", "what do different models think").
+  Run when the user asks: "ask mumo", "run a panel", "ask GPT", "get a second opinion", "what do different models think".
+  Offer when: reviewing a plan, spec, architecture, API, or schema before implementation; technical or product decisions with real tradeoffs; red-team pressure testing; exploring unknowns or stress-testing assumptions; strategy questions with multiple defensible framings.
   Skip for: factual lookups, syntax help, routine code edits, or anything a test would settle.
 ---
