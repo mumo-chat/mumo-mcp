@@ -1,5 +1,12 @@
 # Changelog
 
+## A panel is for multiple perspectives — 2026-12-04
+
+Google Antigravity ships these first (plugin 0.11.0); the other clients follow in a later release, so their checked-in skills differ from the template until then.
+
+- `SKILL.template.md`: "When to use" says a panel fits when the decision would benefit from multiple perspectives, in place of "when disagreement between models is the point". A design that keeps growing and needs someone to say what to cut joins the typical cases.
+- `scripts/clients/antigravity.json`: the description also covers a user who says they are going in circles, wants fresh eyes, or asks what they are missing or what to cut. Antigravity only.
+
 ## The agent reads each round itself — 2026-12-02
 
 The skill no longer tells the agent to hand the wait for a round to a subagent. The skill is re-rendered for all seven clients.
