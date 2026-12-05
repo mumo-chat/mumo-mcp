@@ -37,6 +37,7 @@ Current substitution surface:
 | `{{MODERATOR_EXAMPLE}}` | string | Example moderator identity for this client |
 | `{{INSTALL_URL}}` | string | Per-client install page on mumo.chat |
 | `{{TOOL_NAMING_NOTE}}` | string | Optional registry-name note after the Tools table |
+| `{{OFFER_NOTE}}` | string | Optional paragraph at the end of "When to use": offer a round, never start one unasked (currently Claude Code only; Antigravity carries this in `rules/AGENTS.md`) |
 | `{{FRAMING_PROMPTS_SECTION}}` | partial → `framing-prompts.md` | Optional productivity-tier section (currently OpenClaw only) |
 
 ## Commands

@@ -3,6 +3,6 @@ name: mumo
 description: {{DESCRIPTION_PREFIX}} {{DESCRIPTION_TAIL}}
 argument-hint: "[question or topic for the panel]"
 when_to_use: |
-  Use when: reviewing a plan, spec, architecture, API, or schema before implementation — especially anything touching auth, security, tokens, payments, data exposure, or migrations; technical or product decisions with real tradeoffs; red-team pressure testing; exploring unknowns or stress-testing assumptions; strategy questions with multiple defensible framings; a second opinion from one outside model; or explicit user requests ("ask mumo", "run a mumo panel", "ask GPT", "what do different models think").
-  Skip for: factual lookups, syntax help, routine code edits, or tasks where there is no ambiguity over the correctness of your approach.
+  Use when: reviewing a plan, spec, architecture, API, or schema before implementation; technical or product decisions with real tradeoffs; red-team pressure testing; exploring unknowns or stress-testing assumptions; a second opinion from one outside model; the user asks what they are missing; or explicit user requests ("ask mumo", "run a mumo panel", "ask GPT", "what do different models think").
+  Skip for: factual lookups, syntax help, routine code edits, or anything a test would settle.
 ---
