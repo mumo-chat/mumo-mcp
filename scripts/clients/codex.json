@@ -7,7 +7,7 @@
     "MODERATOR_EXAMPLE": "the model Codex is currently running as — GPT, Claude, or the configured backbone",
     "INSTALL_URL": "https://mumo.chat/install/codex",
     "TOOL_NAMING_NOTE": "",
-    "DESCRIPTION_TAIL": "Connects with a mumo sign-in (`codex mcp login mumo`)."
+    "DESCRIPTION_TAIL": "Also fits when the user says they are going in circles, wants fresh eyes on something, or asks what they are missing or what to cut. Connects with a mumo sign-in."
   },
   "partials": {
     "FRONTMATTER": "frontmatter.yml",
