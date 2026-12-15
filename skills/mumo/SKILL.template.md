@@ -215,7 +215,7 @@ The panel does not need to converge. Sometimes the right output is a clear map o
 | See the models on your plan | `list_models` |
 | Check wallet balance | `get_credit` |{{TOOL_NAMING_NOTE}}
 
-Omit `models` and mumo selects the panel. If the user names a lab or family ("ask Gemini", "get GPT's view"), pass the family name as the model: `"claude"`, `"gpt"`, `"gemini"`, and so on. It resolves to that family's default on the user's plan, and the ack says which model it chose. Call `list_models` when the user wants one specific model, a cheaper or stronger one, or to see what their plan includes. If the ack notes that a model is from the same lab as you, tell the user: a different lab gives a more independent opinion. More on model selection: `references/model-selection.md`.
+Omit `models` and mumo selects the panel. If the user names a lab or family ("ask Gemini", "get GPT's view"), pass the family name as the model: `"claude"`, `"gpt"`, `"gemini"`, and so on. It resolves to that family's default on the user's plan, and the ack says which model it chose. Call `list_models` when the user wants one specific model, a cheaper or stronger one, or to see what their plan includes. Pass it the same `application` you send on `create_deliberation`, so the family defaults and the default panel it shows are the ones your call will use. If the ack notes that a model is from the same lab as you, tell the user: a different lab gives a more independent opinion. More on model selection: `references/model-selection.md`.
 
 ## Reference
 
