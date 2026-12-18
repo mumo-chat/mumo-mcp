@@ -8,7 +8,7 @@
     "MODERATOR_EXAMPLE": "the Claude model you are currently running as",
     "INSTALL_URL": "https://mumo.chat/install/claude",
     "TOOL_NAMING_NOTE": "",
-    "OFFER_NOTE": "\n\nIf the user has not asked for mumo, offer it in one short line and let them decide. Never start the first round without approval. For follow-ups, see When to continue. Offer once per decision; if the user says no, drop it."
+    "OFFER_NOTE": "\n\nIf the user has not asked for mumo, offer it in one short line and let them decide. Never start a round the user has not approved. Offer once per decision; if the user says no, drop it."
   },
   "partials": {
     "FRONTMATTER": "frontmatter.yml",
