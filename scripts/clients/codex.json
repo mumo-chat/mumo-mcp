@@ -3,8 +3,9 @@
   "display_name": "Codex",
   "target": "../mumo-codex/plugins/mumo/skills/mumo/SKILL.md",
   "tokens": {
-    "APPLICATION_NAME": "\"Codex\"",
-    "MODERATOR_EXAMPLE": "the model Codex is currently running as — GPT, Claude, or the configured backbone",
+    "APPLICATION_NAME": "\"ChatGPT\"",
+    "APPLICATION_NOTE": " (`\"Codex\"` when you are running in Codex)",
+    "MODERATOR_EXAMPLE": "the model you are currently running as",
     "INSTALL_URL": "https://mumo.chat/install/codex",
     "TOOL_NAMING_NOTE": "",
     "DESCRIPTION_TAIL": "Also fits when the user says they are going in circles, wants fresh eyes on something, or asks what they are missing or what to cut. Connects with a mumo sign-in."

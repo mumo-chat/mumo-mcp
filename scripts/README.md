@@ -34,7 +34,7 @@ Current substitution surface:
 | `{{FRONTMATTER}}` | partial → `frontmatter.yml` | Full YAML block including `---` delimiters |
 | `{{SETUP_SECTION}}` | partial → `setup.md` | Body of `## Setup` (no heading) |
 | `{{APPLICATION_NAME}}` | string | Value for `application:` arg, e.g. `"Codex"`. The template wraps it in backticks, so the value is the quoted name only |
-| `{{APPLICATION_NOTE}}` | string | Optional text straight after the application name, before the full stop (currently Claude Code only: the second name for a plugin that runs in two apps) |
+| `{{APPLICATION_NOTE}}` | string | Optional text straight after the application name, before the full stop (currently Claude Code and Codex: the second name for a plugin that runs in two apps) |
 | `{{MODERATOR_EXAMPLE}}` | string | Example moderator identity for this client |
 | `{{INSTALL_URL}}` | string | Per-client install page on mumo.chat |
 | `{{TOOL_NAMING_NOTE}}` | string | Optional registry-name note after the Tools table |
