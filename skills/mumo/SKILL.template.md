@@ -67,7 +67,7 @@ For related work with the same models, including a review of a revision, use `ap
 
 `ask_a_model` puts a question to ONE model you name (`model` is required: a model ID from `list_models`, or a family name such as `"gemini"`). Use it when a single outside opinion is enough: a quick second read from another lab's model, or a question for one specific model. It returns the same ack as `create_deliberation`. Read the answer with `wait_for_round`, and continue the conversation with `append_round`.
 
-It is not a deliberation. With no other models there are no cross-model reactions and no Takeaway, so skip the reaction-reading steps and read the answer directly. Reach for `create_deliberation` whenever {{PANEL_OVER_SOLO_WHEN}}.
+It is not a deliberation. With no other models there are no cross-model reactions and no Takeaway, so skip the reaction-reading steps and read the answer directly. Reach for `create_deliberation` whenever the decision would benefit from multiple perspectives.
 
 A session's models are fixed when it is created. To put an `ask_a_model` exchange in front of a panel, call `create_deliberation` and pass the exchange in `reference`. For a second opinion from a different model, call `ask_a_model` again with that model.
 

@@ -3,7 +3,6 @@
   "display_name": "Google Antigravity",
   "target": "../mumo-antigravity/skills/mumo/SKILL.md",
   "tokens": {
-    "PANEL_OVER_SOLO_WHEN": "disagreement between models is the point",
     "APPLICATION_NAME": "\"Antigravity\"",
     "MODERATOR_EXAMPLE": "the Gemini or Claude model Antigravity is currently running as",
     "INSTALL_URL": "https://mumo.chat/install/antigravity",
