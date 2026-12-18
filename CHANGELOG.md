@@ -1,5 +1,17 @@
 # Changelog
 
+## Send the work itself, and keep revisions in one session — 2026-12-18
+
+Re-rendered for all seven clients. Goes with mumo MCP server 1.7.0, where `append_round` takes `reference`.
+
+- `SKILL.template.md`: new section "Send the material being reviewed". The basic loop opens with where related work goes (`append_round` on the existing session). Step 1 puts the material in `reference`; step 7 puts new evidence in `reference`, or in `prompt` when the tool lacks the field.
+- `SKILL.template.md`: "When to continue" opens with the follow-up rule: append unasked only when the user has approved that for mumo, otherwise offer and wait. Step 6 and "After each round" point to it.
+- `SKILL.template.md`: pass the same `application` to `list_models`; leave `web_search` unset unless the user asks for no web search.
+- `scripts/clients/codex.json`: `application` is "ChatGPT", or "Codex" when running in Codex; the moderator example no longer names Codex.
+- `scripts/clients/antigravity.json`: every client now carries the 2026-12-04 panel wording in the single-model section too.
+- `scripts/clients/hermes/frontmatter.yml`: version 0.12.0.
+- `server.json`: 1.7.0.
+
 ## A panel is for multiple perspectives — 2026-12-04
 
 Google Antigravity ships these first (plugin 0.11.0); the other clients follow in a later release, so their checked-in skills differ from the template until then.
