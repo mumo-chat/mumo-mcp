@@ -1,5 +1,14 @@
 # Changelog
 
+## Clearer follow-ups, and one panel for several models — Unreleased
+
+Re-rendered for all seven clients. Client versions are not bumped yet: this waits for the next coordinated release.
+
+- `SKILL.template.md`: "Basic loop" opens with the one follow-up rule: same work and same models means `append_round`, and the user's request to consult them again is the approval. "When to continue" points to it.
+- `SKILL.template.md`: when the user wants two or three models on the same question, call `create_deliberation` once. `ask_a_model` is for one model, including a separate opinion requested later.
+- `SKILL.template.md`: the skip list adds repetitive per-edit or per-item batch checks.
+- `SKILL.template.md`, `references/model-selection.md`: `list_models` no longer takes `application` from the agent; it changes nothing there.
+
 ## Send the work itself, and keep revisions in one session — 2026-12-18
 
 Re-rendered for all seven clients. Goes with mumo MCP server 1.7.0, where `append_round` takes `reference`.
