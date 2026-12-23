@@ -2,7 +2,7 @@
 
 ## 1.0.0: reasoning levels, clearer follow-ups, and one panel for several models — 2026-12-22
 
-Re-rendered for all seven clients, which move to one shared version, 1.0.0. Goes with mumo MCP server 1.8.0, which adds `response_reasoning` on `ask_a_model` and `model_options` on `create_deliberation` and `append_round`.
+Re-rendered for all seven clients. Six move to one shared version, 1.0.0; VS Code follows in a later release. Goes with mumo MCP server 1.8.0, which adds `response_reasoning` on `ask_a_model` and `model_options` on `create_deliberation` and `append_round`.
 
 - `SKILL.template.md`: new section "Reasoning level".
 - `SKILL.template.md`: "Basic loop" opens with the one follow-up rule: same work and same models means `append_round`, and the user's request to consult them again is the approval. "When to continue" points to it.
