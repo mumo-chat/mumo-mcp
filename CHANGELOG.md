@@ -2,7 +2,7 @@
 
 ## 1.0.0: reasoning levels, clearer follow-ups, and one panel for several models — 2026-12-22
 
-Re-rendered for all seven clients, which move to one shared version, 1.0.0. Goes with the mumo MCP server release that adds `response_reasoning` on `ask_a_model` and `model_options` on `create_deliberation` and `append_round`.
+Re-rendered for all seven clients, which move to one shared version, 1.0.0. Goes with mumo MCP server 1.8.0, which adds `response_reasoning` on `ask_a_model` and `model_options` on `create_deliberation` and `append_round`.
 
 - `SKILL.template.md`: new section "Reasoning level".
 - `SKILL.template.md`: "Basic loop" opens with the one follow-up rule: same work and same models means `append_round`, and the user's request to consult them again is the approval. "When to continue" points to it.
@@ -10,6 +10,7 @@ Re-rendered for all seven clients, which move to one shared version, 1.0.0. Goes
 - `SKILL.template.md`: the skip list adds repetitive per-edit or per-item batch checks.
 - `SKILL.template.md`, `references/model-selection.md`: `list_models` no longer takes `application` from the agent; it changes nothing there.
 - `scripts/clients/hermes/frontmatter.yml`: version 1.0.0.
+- `server.json`: 1.8.0.
 
 ## Send the work itself, and keep revisions in one session — 2026-12-18
 
