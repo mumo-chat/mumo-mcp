@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.1: one Reactions list, evidence apart from theory, and a copy check — Unreleased
+
+Re-rendered for all seven clients. Six move to 1.0.1; VS Code follows in a later release. Goes with a wording-only change to the server's tool text; the server version stays 1.8.0.
+
+- `SKILL.template.md`, `references/reading-reactions.md`, `references/takeaway.md`, `README.md`: the four claim groups are gone. The read tools print one Reactions list, SHIFT first.
+- `SKILL.template.md`, `references/writing-reactions.md`: SHIFT means the reactor's own view changed, including narrowing a claim.
+- `SKILL.template.md`: observations apart from the working theory; name who agreed on what; say when agreement rests on something the agent supplied; the safety-refusal rule the tools already carry; where the text goes; `moderator_name` can be just the family, or blank.
+- `SKILL.template.md`: "Verifying the call actually fired" and "Recovery: lost session context" become "If a call or session goes missing". The steps move to `references/operating-notes.md`.
+- `scripts/clients/_shared.json`: a default `OFFER_NOTE`. Claude Code keeps its own; Antigravity's is empty because `rules/AGENTS.md` carries it.
+- `scripts/clients/antigravity.json`: the tool registration note is removed.
+- `scripts/check-copy.js`: new. Fails on retired wording and unknown tool names; runs before a build of all clients and in `--verify-all`.
+- `scripts/clients/hermes/frontmatter.yml`: version 1.0.1.
+
 ## 1.0.0: reasoning levels, clearer follow-ups, and one panel for several models — 2026-12-22
 
 Re-rendered for all seven clients. Six move to one shared version, 1.0.0; VS Code follows in a later release. Goes with mumo MCP server 1.8.0, which adds `response_reasoning` on `ask_a_model` and `model_options` on `create_deliberation` and `append_round`.

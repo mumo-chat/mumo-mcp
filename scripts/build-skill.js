@@ -20,6 +20,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { checkCopy } = require("./check-copy.js");
 
 const SCRIPT_DIR = __dirname;
 const REPO_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -125,6 +126,12 @@ function verify(client) {
   return false;
 }
 
+/** The client repo a config renders into, e.g. ../mumo-codex. */
+function clientRoot(client) {
+  const [, repo] = loadClientConfig(client).target.split("/");
+  return path.resolve(REPO_ROOT, "..", repo);
+}
+
 function listClients() {
   // Files starting with `_` are shared config / not real clients.
   return fs
@@ -154,6 +161,8 @@ function main() {
   const target = args[1];
 
   if (cmd === undefined || cmd === "--all") {
+    console.log("Checking copy:");
+    if (!checkCopy()) process.exit(1);
     console.log("Building all clients:");
     for (const c of listClients()) write(c);
     return;
@@ -172,7 +181,9 @@ function main() {
 
   if (cmd === "--verify-all") {
     console.log("Verifying all clients:");
-    let ok = true;
+    // The client READMEs are written by hand, so the render cannot fix them.
+    const readmes = listClients().map((c) => path.join(clientRoot(c), "README.md"));
+    let ok = checkCopy(readmes);
     for (const c of listClients()) {
       if (!verify(c)) ok = false;
     }

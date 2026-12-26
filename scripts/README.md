@@ -7,6 +7,7 @@ The `mumo-mcp` repo is the canonical source for the mumo SKILL.md content used a
 ```
 scripts/
   build-skill.js               # the renderer
+  check-copy.js                # fails on retired wording and unknown tool names
   README.md                    # this file
   clients/
     <client>.json              # per-client config (tokens + partial pointers + target path)
@@ -38,7 +39,7 @@ Current substitution surface:
 | `{{MODERATOR_EXAMPLE}}` | string | Example moderator identity for this client |
 | `{{INSTALL_URL}}` | string | Per-client install page on mumo.chat |
 | `{{TOOL_NAMING_NOTE}}` | string | Optional registry-name note after the Tools table |
-| `{{OFFER_NOTE}}` | string | Optional paragraph at the end of "When to use": offer a round, never start one unasked (currently Claude Code only; Antigravity carries this in `rules/AGENTS.md`) |
+| `{{OFFER_NOTE}}` | string | Optional paragraph at the end of "When to use": offer a round, never start one unasked (shared default in `_shared.json`; Claude Code has its own; empty for Antigravity, which carries it in `rules/AGENTS.md`) |
 | `{{FRAMING_PROMPTS_SECTION}}` | partial → `framing-prompts.md` | Optional productivity-tier section (currently OpenClaw only) |
 
 Claude Code's `frontmatter.yml` writes its own `description` and does not use `{{DESCRIPTION_PREFIX}}` or `{{DESCRIPTION_TAIL}}`: the plugin has no always-loaded rules file, so its description carries the run-or-offer rule and must stay under 1,024 characters (and under 1,536 together with `when_to_use`). An edit to `_shared.json` does not reach it.
@@ -58,6 +59,8 @@ node scripts/build-skill.js --verify-all
 ```
 
 Verify exits non-zero on any drift and reports the first differing line.
+
+Building all clients and `--verify-all` first run `check-copy.js`, which fails on wording the server has retired and on any tool name the server does not list. It reads the tool list from the main repo at `../mumo`. When a release retires a term, add it to `RETIRED`; when the skill names a new argument or field, add it to `NOT_TOOLS`. `node scripts/check-copy.js --self-test` proves each check still fires.
 
 ## Workflow
 

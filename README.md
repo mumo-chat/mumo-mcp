@@ -48,9 +48,9 @@ Get a key at [mumo.chat/settings/api-keys](https://mumo.chat/settings/api-keys) 
 |---|---|
 | `create_deliberation` | Start a deliberation with a panel of 2–3 models. Returns an ack immediately (`session_id` + `round_id`); the models run in the background. |
 | `ask_a_model` | Put a question to one model of your choice, by ID or family name. Same ack; one answer, with no cross-model reactions. |
-| `wait_for_round` | Block on cheap progress polling until the round is done, then return that round: the reacted-to claims in four groups (Contested, Open, Pivotal, Kept), then each model's response. |
+| `wait_for_round` | Block on cheap progress polling until the round is done, then return that round: the reacted-to claims in one Reactions list, then each model's response. |
 | `append_round` | Add a follow-up round, optionally steered with your own typed reactions (KEEP / EXPLORE / CHALLENGE / CORE / SHIFT), sent in the `snippets` parameter. |
-| `get_session` | Read the whole session: every round's grouped claims and responses. `detail: "compact"` shortens the responses. |
+| `get_session` | Read the whole session: every round's reactions and responses. `detail: "compact"` shortens the responses. |
 | `share_session` | Share a session at its public URL; returns the page plus `.md` and `.brief.md` machine twins. |
 | `list_sessions` | List your prior sessions. |
 | `list_models` | List models by what your plan can run, grouped by family, with pricing. |
