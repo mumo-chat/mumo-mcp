@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1: one Reactions list, evidence apart from theory, and a copy check — Unreleased
+## 1.0.1: one Reactions list, evidence apart from theory, and a copy check — 2026-12-26
 
 Re-rendered for all seven clients. Six move to 1.0.1; VS Code follows in a later release. Goes with a wording-only change to the server's tool text; the server version stays 1.8.0.
 
