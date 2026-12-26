@@ -111,6 +111,11 @@ function selfTest() {
     "The `Action:` line says `poll_again`",
     "Open the plugin page",
   ];
+  const unused = unusedTokens("{{A}} {{SETUP}}", { tokens: { A: "x", B: "in a partial" }, partials: { SETUP: "s.md", LOST: "l.md" }, partialText: { SETUP: "{{B}}" } });
+  if (unused.join() !== "LOST") {
+    console.error(`  unused-token check found "${unused.join()}", expected "LOST"`);
+    return false;
+  }
   const missed = bad.filter((l) => checkText(l, tools).length === 0);
   const wrong = good.filter((l) => checkText(l, tools).length > 0);
   missed.forEach((l) => console.error(`  did not fire on: ${l}`));
@@ -119,7 +124,30 @@ function selfTest() {
   return !missed.length && !wrong.length;
 }
 
-module.exports = { checkCopy };
+/** Tokens and partials a client defines that the template never uses: their
+ *  text silently disappears from that client's skill. */
+function unusedTokens(template, config) {
+  const partials = Object.keys(config.partials || {});
+  const all = [template, ...partials.map((k) => config.partialText?.[k] || "")].join("\n");
+  return [...partials, ...Object.keys(config.tokens || {})].filter((k) => !all.includes(`{{${k}}}`));
+}
+
+/** The text a client ships that is written by hand: README, rules, manifests. */
+function handWrittenFiles(root) {
+  const found = [path.join(root, "README.md")];
+  const walk = (dir, depth) => {
+    if (!fs.existsSync(dir)) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory() && depth > 0 && e.name !== "node_modules" && e.name !== ".git") walk(p, depth - 1);
+      else if (/^(plugin|marketplace)\.json$|^openai\.yaml$/.test(e.name) || (path.basename(dir) === "rules" && /\.(md|mdc)$/.test(e.name))) found.push(p);
+    }
+  };
+  walk(root, 6);
+  return found;
+}
+
+module.exports = { checkCopy, unusedTokens, handWrittenFiles };
 
 if (require.main === module) {
   try {

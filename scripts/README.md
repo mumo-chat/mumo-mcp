@@ -60,7 +60,7 @@ node scripts/build-skill.js --verify-all
 
 Verify exits non-zero on any drift and reports the first differing line.
 
-Building all clients and `--verify-all` first run `check-copy.js`, which fails on wording the server has retired and on any tool name the server does not list. It reads the tool list from the main repo at `../mumo`. When a release retires a term, add it to `RETIRED`; when the skill names a new argument or field, add it to `NOT_TOOLS`. `node scripts/check-copy.js --self-test` proves each check still fires.
+Building all clients and `--verify-all` first run `check-copy.js`, which fails on wording the server has retired, on any tool name the server does not list, and on a client token or partial the template never uses. It covers the template, references, playbooks, and each client's README, rules and plugin manifests. It reads the tool list from the main repo at `../mumo`. When a release retires a term, add it to `RETIRED`; when the skill names a new argument or field, add it to `NOT_TOOLS`. `node scripts/check-copy.js --self-test` proves each check still fires.
 
 ## Workflow
 

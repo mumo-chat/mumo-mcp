@@ -20,7 +20,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { checkCopy } = require("./check-copy.js");
+const { checkCopy, unusedTokens, handWrittenFiles } = require("./check-copy.js");
 
 const SCRIPT_DIR = __dirname;
 const REPO_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -132,6 +132,24 @@ function clientRoot(client) {
   return path.resolve(REPO_ROOT, "..", repo);
 }
 
+/** Everything that can go stale outside the render: retired wording, unknown
+ *  tool names (each client's hand-written files included), and client text the
+ *  template has no place for. */
+function checkSources() {
+  const template = fs.readFileSync(BASELINE_PATH, "utf8");
+  // Shared defaults are optional per client, so only a client's own keys count.
+  let ok = true;
+  for (const client of listClients()) {
+    const own = JSON.parse(fs.readFileSync(path.join(CLIENTS_DIR, `${client}.json`), "utf8"));
+    own.partialText = Object.fromEntries(Object.entries(own.partials || {}).map(([k, rel]) => [k, loadPartial(client, rel)]));
+    for (const token of unusedTokens(template, own)) {
+      console.error(`  ${client}: {{${token}}} is configured but not in the template, so its text is lost`);
+      ok = false;
+    }
+  }
+  return checkCopy(listClients().flatMap((c) => handWrittenFiles(clientRoot(c)))) && ok;
+}
+
 function listClients() {
   // Files starting with `_` are shared config / not real clients.
   return fs
@@ -162,7 +180,7 @@ function main() {
 
   if (cmd === undefined || cmd === "--all") {
     console.log("Checking copy:");
-    if (!checkCopy()) process.exit(1);
+    if (!checkSources()) process.exit(1);
     console.log("Building all clients:");
     for (const c of listClients()) write(c);
     return;
@@ -181,9 +199,7 @@ function main() {
 
   if (cmd === "--verify-all") {
     console.log("Verifying all clients:");
-    // The client READMEs are written by hand, so the render cannot fix them.
-    const readmes = listClients().map((c) => path.join(clientRoot(c), "README.md"));
-    let ok = checkCopy(readmes);
+    let ok = checkSources();
     for (const c of listClients()) {
       if (!verify(c)) ok = false;
     }

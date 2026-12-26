@@ -9,8 +9,10 @@ Re-rendered for all seven clients. Six move to 1.0.1; VS Code follows in a later
 - `SKILL.template.md`: observations apart from the working theory; name who agreed on what; say when agreement rests on something the agent supplied; the safety-refusal rule the tools already carry; where the text goes; `moderator_name` can be just the family, or blank.
 - `SKILL.template.md`: "Verifying the call actually fired" and "Recovery: lost session context" become "If a call or session goes missing". The steps move to `references/operating-notes.md`.
 - `scripts/clients/_shared.json`: a default `OFFER_NOTE`. Claude Code keeps its own; Antigravity's is empty because `rules/AGENTS.md` carries it.
+- `SKILL.template.md`, `references/operating-notes.md`: repeating a create call returns the original session only from the same app, within 24 hours.
+- `scripts/clients/claude-code.json`: a standing instruction counts as approval.
 - `scripts/clients/antigravity.json`: the tool registration note is removed.
-- `scripts/check-copy.js`: new. Fails on retired wording and unknown tool names; runs before a build of all clients and in `--verify-all`.
+- `scripts/check-copy.js`: new. Fails on retired wording, on unknown tool names, and on client text the template has no place for. It covers each client's README, rules and plugin manifests too, and runs before a build of all clients and in `--verify-all`.
 - `scripts/clients/hermes/frontmatter.yml`: version 1.0.1.
 
 ## 1.0.0: reasoning levels, clearer follow-ups, and one panel for several models — 2026-12-22
