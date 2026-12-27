@@ -2,7 +2,7 @@ The mumo MCP server is bundled with this plugin (`mcp_config.json` at the plugin
 
 If tools return auth errors or the server is not yet connected, ask the user to sign in to mumo (to re-authenticate, sign out first, then sign in):
 
-- **Antigravity Desktop app:** open the mumo plugin page, go to the **Accounts** tab, and choose **Sign in**. Complete the mumo sign-in in the browser, copy the code from the confirmation page, paste it into the **Paste code** field on the Accounts tab, and choose **Submit**.
+- **Antigravity Desktop app:** open the mumo plugin page, go to the **Accounts** tab, and choose **Sign in**. Complete the mumo sign-in in the browser. The account then reads **Connected**. If the sign-in fails, choose **Sign in** again.
 - **Antigravity CLI (`agy`):** open `/plugin`, expand `mumo` under **Installed**, and choose **Sign in**. Complete the mumo sign-in in the browser, copy the authorization code from the confirmation page, and paste it back into `agy`.
 
 If a tool answers `Error: region_unavailable`, mumo is not available where the user is connecting from. Relay the message as written and do not retry.
