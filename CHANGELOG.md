@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0: links, images and a three-model panel — 2026-12-29
+
+Re-rendered for six clients; VS Code follows in a later release. Goes with mumo MCP server 1.9.0.
+
+- `SKILL.template.md`: pass a public page in `links`; upload an image with `create_upload` and pass its id in `attachments`. `create_upload` joins the tools table.
+- `SKILL.template.md`, `references/model-selection.md`: `panel_size` 3 asks for a panel of three without naming the models (Premium only).
+- `SKILL.template.md`: a failed answer usually isn't charged. The refund promise is gone.
+- `README.md`: `create_upload` in the tools table; `create_deliberation` returns an ack, not results.
+- `scripts/check-copy.js`: knows `create_upload` and `panel_size`.
+- `scripts/clients/hermes/frontmatter.yml`: version 1.1.0.
+- `server.json`: 1.9.0.
+
 ## 1.0.1: one Reactions list, evidence apart from theory, and a copy check — 2026-12-26
 
 Re-rendered for all seven clients. Six move to 1.0.1; VS Code follows in a later release. Goes with a wording-only change to the server's tool text; the server version stays 1.8.0.

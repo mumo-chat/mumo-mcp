@@ -28,7 +28,7 @@ const RETIRED = [
 // Action values, error codes. A name in neither list fails, so a renamed or
 // misspelled tool cannot slip through.
 const NOT_TOOLS = new Set(
-  `session_id round_id moderator_name web_search model_options response_reasoning quoted_model
+  `session_id round_id moderator_name web_search panel_size model_options response_reasoning quoted_model
    round_takeaway round_status error_code provider_refusal internal_error region_unavailable
    proceed_with_complete_result proceed_with_partial_result poll_again
    execution_status moderation_status refund_status refund_deadline_at failure_code not_applicable
@@ -41,6 +41,9 @@ function loadTools() {
   const start = src.indexOf("export const MCP_TOOL_CATALOG");
   const body = src.slice(start, start + src.slice(start).search(/\n\]/));
   const tools = new Set([...body.matchAll(/^\s+name: "([a-z_]+)"/gm)].map((m) => m[1]));
+  // The image tool is registered behind a switch, so the server lists it apart.
+  const upload = src.match(/const CREATE_UPLOAD_ENTRY = \{\s+name: "([a-z_]+)"/);
+  if (upload) tools.add(upload[1]);
   if (start === -1 || !tools.has("wait_for_round")) throw new Error(`cannot read the tool list in ${CATALOG}`);
   return tools;
 }
